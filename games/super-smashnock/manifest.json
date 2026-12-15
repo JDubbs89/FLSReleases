@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "super-smashnock",
+  "repository": "Ice-Burger/fragnock-2d-fighter",
+  "engine": "godot",
+  "title": "Super Smashnock",
+  "description": "A fast local and online 2D fighter.",
+  "version": "build-e7407f2",
+  "platforms": {
+    "linux": {
+      "asset": "super-smashnock-linux.zip",
+      "executable": "super-smashnock.x86_64",
+      "size": 42995491,
+      "sha256": "3804622e8a37a29f358b0306e81d268b7011e41ee8548046499be28d9ea136ce",
+      "server": {
+        "asset": "super-smashnock-linux-server.zip",
+        "executable": "fighter_server.x86_64",
+        "size": 42991449,
+        "sha256": "dc5d4dec4731d26f0e275d9c50cc2035b571a0a9f032a8f5c4f2b1c3a89e911b"
+      }
+    },
+    "windows": {
+      "asset": "super-smashnock-windows.zip",
+      "executable": "super-smashnock.exe",
+      "size": 52911777,
+      "sha256": "9e30f65b892a6f521ab5287b8882193e54fe3b981e283ffba0ebe9c3dd3ab4fb"
+    }
+  }
+}
