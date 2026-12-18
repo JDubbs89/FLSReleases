@@ -1,8 +1,9 @@
 name: Publish a game build
 description: >
   Publishes a game's builds as a release of JDubbs89/FLSReleases tagged <slug>-vX.Y.Z (never marked
-  "latest": that label is the launcher's), points games/<slug>/manifest.json at it, and deletes all
-  but the newest releases of that game. Run it from the game's own release job, after its builds.
+  "latest": that label is the launcher's), points games/<slug>/manifest.json at it, refreshes the
+  <slug>-current release (the same files at a fixed URL), and deletes all but the newest releases
+  of that game. Run it from the game's own release job, after its builds.
 
 inputs:
   slug:
@@ -127,6 +128,18 @@ runs:
         if ! git -C "$dist" diff --cached --quiet; then
           git -C "$dist" commit -qm "Publish $title"
           git -C "$dist" push -q origin HEAD:main
+        fi
+
+        # <slug>-current: the same files at a URL that never changes, for servers that update
+        # themselves (e.g. an AMP instance's FetchURL). Never "latest"; the launcher ignores it.
+        current="$SLUG-current"
+        if gh release view "$current" --repo "$repo" >/dev/null 2>&1; then
+          gh release upload "$current" "${files[@]}" --repo "$repo" --clobber
+          gh release edit "$current" --repo "$repo" --notes "Always the newest build: $title." --latest=false
+        else
+          gh release create "$current" "${files[@]}" --repo "$repo" --target main \
+            --title "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["title"])' "$manifest") (current build)" \
+            --notes "Always the newest build: $title." --latest=false
         fi
 
         # Keep the newest $KEEP releases of this game.

@@ -31,4 +31,4 @@ A game's builds are attached to its release, and its manifest names that release
       dist/my-game-*.zip
 ```
 
-The action ([.github/actions/publish-game](.github/actions/publish-game/action.yml)) creates the `<slug>-vX.Y.Z` release (not latest) with the files, records each build's size and SHA-256 in the manifest, sets `version` and `release`, pushes the manifest, and deletes all but the newest 3 releases of that game (`keep:` to change).
+The action ([.github/actions/publish-game](.github/actions/publish-game/action.yml)) creates the `<slug>-vX.Y.Z` release (not latest) with the files, records each build's size and SHA-256 in the manifest, sets `version` and `release`, pushes the manifest, deletes all but the newest 3 releases of that game (`keep:` to change), and refreshes `<slug>-current`: a release holding the same files at a URL that never changes, `https://github.com/JDubbs89/FLSReleases/releases/download/<slug>-current/<asset>`, for servers that update themselves (an AMP instance, for example). Like game releases, it is never marked latest.
