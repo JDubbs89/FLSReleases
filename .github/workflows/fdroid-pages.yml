@@ -96,8 +96,8 @@ jobs:
 
           config = {
               "repo_url": "https://jdubbs89.github.io/FLSReleases/fdroid/repo",
-              "repo_name": "FLS Launcher",
-              "repo_description": "Official F-Droid repository for FLS Launcher.",
+              "repo_name": "Jade Eye Launcher",
+              "repo_description": "Official F-Droid repository for Jade Eye Launcher.",
               "repo_keyalias": "fdroidrepo",
               "keystore": os.environ["FDROID_KEYSTORE"],
               "keystorepass": {"env": "FDROID_REPO_KEYSTORE_PASSWORD"},
