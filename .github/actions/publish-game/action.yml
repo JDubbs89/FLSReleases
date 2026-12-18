@@ -1,0 +1,139 @@
+name: Publish a game build
+description: >
+  Publishes a game's builds as a release of JDubbs89/FLSReleases tagged <slug>-vX.Y.Z (never marked
+  "latest": that label is the launcher's), points games/<slug>/manifest.json at it, and deletes all
+  but the newest releases of that game. Run it from the game's own release job, after its builds.
+
+inputs:
+  slug:
+    description: The game's catalog id (its games/<slug>/ folder).
+    required: true
+  version:
+    description: Release version, vMAJOR.MINOR.PATCH.
+    required: true
+  files:
+    description: Build files to attach, one path or glob per line. A file whose name matches an asset
+      in the manifest's platforms or downloads gets its size and SHA-256 recorded there.
+    required: true
+  token:
+    description: Token with Contents write access to JDubbs89/FLSReleases.
+    required: true
+  notes:
+    description: Release notes (optional; also the manifest's notes when given).
+    required: false
+    default: ''
+  keep:
+    description: How many releases of this game to keep (the rest are deleted with their tags).
+    required: false
+    default: '3'
+
+runs:
+  using: composite
+  steps:
+    - name: Check the inputs
+      shell: bash
+      env:
+        SLUG: ${{ inputs.slug }}
+        VERSION: ${{ inputs.version }}
+        KEEP: ${{ inputs.keep }}
+      run: |
+        [[ "$SLUG" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "Invalid game slug: $SLUG" >&2; exit 1; }
+        [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid version: $VERSION" >&2; exit 1; }
+        [[ "$KEEP" =~ ^[1-9][0-9]*$ ]] || { echo "keep must be at least 1" >&2; exit 1; }
+
+    # Only this game's folder: the repository's history holds old builds and is large.
+    - name: Check out the game's catalog entry
+      uses: actions/checkout@v4
+      with:
+        repository: JDubbs89/FLSReleases
+        ref: main
+        path: .fls-distribution
+        token: ${{ inputs.token }}
+        fetch-depth: 1
+        filter: blob:none
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /games/${{ inputs.slug }}/*
+          !/games/${{ inputs.slug }}/builds/
+
+    - name: Release the builds and update the manifest
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        SLUG: ${{ inputs.slug }}
+        VERSION: ${{ inputs.version }}
+        FILES: ${{ inputs.files }}
+        NOTES: ${{ inputs.notes }}
+        KEEP: ${{ inputs.keep }}
+      run: |
+        set -euo pipefail
+        repo=JDubbs89/FLSReleases
+        dist=.fls-distribution
+        manifest="$dist/games/$SLUG/manifest.json"
+        test -f "$manifest" || { echo "No games/$SLUG/manifest.json in FLSReleases" >&2; exit 1; }
+        tag="$SLUG-$VERSION"
+        files=()
+        while IFS= read -r pattern; do
+          [[ -z "${pattern// }" ]] && continue
+          for f in $pattern; do
+            test -f "$f" || { echo "Build file not found: $f" >&2; exit 1; }
+            files+=("$f")
+          done
+        done <<< "$FILES"
+        (( ${#files[@]} )) || { echo "No build files given" >&2; exit 1; }
+
+        python3 - "$manifest" "$tag" "${files[@]}" <<'PY'
+        import hashlib, json, os, sys
+        from pathlib import Path
+        path, tag, files = Path(sys.argv[1]), sys.argv[2], [Path(f) for f in sys.argv[3:]]
+        by_name = {f.name: f for f in files}
+        if len(by_name) != len(files):
+            sys.exit("Two build files share a name")
+        manifest = json.loads(path.read_text())
+        manifest["version"] = os.environ["VERSION"]
+        manifest["release"] = tag
+        if os.environ.get("NOTES"):
+            manifest["notes"] = os.environ["NOTES"]
+        entries = []
+        for platform in manifest.get("platforms", {}).values():
+            entries += [platform] + ([platform["server"]] if platform.get("server") else [])
+        entries += list(manifest.get("downloads", {}).values())
+        used = set()
+        for entry in entries:
+            build = by_name.get(entry.get("asset"))
+            if build is None:
+                sys.exit(f"No build file for manifest asset {entry.get('asset')}")
+            entry["size"] = build.stat().st_size
+            entry["sha256"] = hashlib.sha256(build.read_bytes()).hexdigest()
+            used.add(build.name)
+        if unused := set(by_name) - used:
+            print("Attached but not in the manifest:", ", ".join(sorted(unused)))
+        path.write_text(json.dumps(manifest, indent=2) + "\n")
+        PY
+
+        title="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["title"])' "$manifest") $VERSION"
+        if gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
+          gh release upload "$tag" "${files[@]}" --repo "$repo" --clobber
+        else
+          gh release create "$tag" "${files[@]}" --repo "$repo" --target main \
+            --title "$title" --notes "${NOTES:-$title}" --latest=false
+        fi
+
+        # Publish the manifest only once its builds are downloadable. Builds no longer live in git.
+        git -C "$dist" rm -rq --cached --sparse --ignore-unmatch "games/$SLUG/builds"
+        git -C "$dist" config user.name 'github-actions[bot]'
+        git -C "$dist" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+        git -C "$dist" add "games/$SLUG/manifest.json"
+        if ! git -C "$dist" diff --cached --quiet; then
+          git -C "$dist" commit -qm "Publish $title"
+          git -C "$dist" push -q origin HEAD:main
+        fi
+
+        # Keep the newest $KEEP releases of this game.
+        gh release list --repo "$repo" --limit 1000 --json tagName --jq '.[].tagName' \
+          | { grep -E "^$SLUG-v[0-9]+\.[0-9]+\.[0-9]+$" || true; } \
+          | sed "s/^$SLUG-v//" | sort -V | head -n "-$KEEP" \
+          | while read -r old; do
+              echo "Deleting old release $SLUG-v$old"
+              gh release delete "$SLUG-v$old" --repo "$repo" --cleanup-tag --yes
+            done
