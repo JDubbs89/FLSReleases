@@ -5,33 +5,33 @@
   "engine": "godot",
   "title": "Super Smashnock",
   "description": "A fast local and online 2D fighter.",
-  "version": "v0.13.1",
+  "version": "v0.13.2",
   "platforms": {
     "linux": {
       "asset": "super-smashnock-linux.zip",
       "executable": "super-smashnock.x86_64",
-      "size": 77623655,
-      "sha256": "8dfa4ed26ee8a19a77dbc663e2c07d19cc63c601b076d270b6f83e9ce81f23e0",
+      "size": 78500522,
+      "sha256": "5c7e1937c728d03dc1a943454a3019045e1396f6f9e0bfb568b37b3b2f9a8920",
       "server": {
         "asset": "super-smashnock-linux-server.zip",
         "executable": "fighter_server.x86_64",
-        "size": 77633589,
-        "sha256": "6d92cc7106e0f9da28b08e81cf97e4210188cc1117fac3f27db9d647274bdea9"
+        "size": 78499095,
+        "sha256": "514115677a8e69bfa9315a39b0f110d3fcb76bb906111afcf0e01cbe2735f1af"
       }
     },
     "windows": {
       "asset": "super-smashnock-windows.zip",
       "executable": "super-smashnock.exe",
-      "size": 87275275,
-      "sha256": "4344df877d57a854d062b867f9d845aff0d8770d2b430f079006dd313a3591d2"
+      "size": 88150930,
+      "sha256": "234e7559fc5203aa2de3adfc469d397b30d4ea44c73e97c35961511e8940810e"
     }
   },
   "cover_url": "https://raw.githubusercontent.com/JDubbs89/FLSReleases/main/games/super-smashnock/banner.png",
   "downloads": {
     "android": {
       "asset": "super-smashnock-android.apk",
-      "size": 78130257,
-      "sha256": "61586d0ecdc06ba2e4fb40a054a808db7b9ca177ea887d5947c7ac46c1c59e1c"
+      "size": 79011822,
+      "sha256": "a49dbded83daac37d3cad343a68e8228269177876c8b213b706d6fdb00ad6d7f"
     }
   }
 }
