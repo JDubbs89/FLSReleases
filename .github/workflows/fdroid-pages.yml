@@ -11,7 +11,7 @@ on:
         type: string
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -27,6 +27,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+        id: pages
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./site
 
       - uses: actions/setup-java@v4
         with:
@@ -66,7 +74,7 @@ jobs:
           python -m pip install "fdroidserver==2.4.6"
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           test -x "$sdkmanager" || { echo "sdkmanager not found at $sdkmanager" >&2; exit 1; }
-          yes | "$sdkmanager" --licenses > /dev/null
+          (set +o pipefail; yes | "$sdkmanager" --licenses > /dev/null)
           "$sdkmanager" --install 'platforms;android-35' 'build-tools;35.0.0'
           echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
 
@@ -82,9 +90,15 @@ jobs:
           keystore="$RUNNER_TEMP/fdroid-repo.jks"
           mkdir -p "$work/repo" "$work/metadata"
           gh release download "$RELEASE_TAG" \
-              --repo JDubbs89/FLSReleases \
+              --repo "$GITHUB_REPOSITORY" \
               --pattern FLSLauncher-android-arm64.apk \
               --dir "$work/repo"
+          apk="$work/repo/FLSLauncher-android-arm64.apk"
+          digest="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" \
+            --jq '.assets[] | select(.name == "FLSLauncher-android-arm64.apk") | .digest')"
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          printf '%s  %s\n' "${digest#sha256:}" "$apk" | sha256sum --check --status
+          apksigner verify "$apk"
           printf '%s' "$FDROID_REPO_KEYSTORE_B64" | base64 --decode > "$keystore"
           chmod 600 "$keystore"
           export FDROID_KEYSTORE="$keystore"
@@ -116,53 +130,52 @@ jobs:
               cd "$work"
               fdroid update --create-metadata
           )
-          test -s "$work/repo/index-v1.jar"
-          test -s "$work/repo/index-v2.json"
-          grep -q 'com.flslauncher.flslauncher' "$work/repo/index-v2.json"
           jarsigner -verify "$work/repo/index-v1.jar"
-
-          mkdir -p fdroid/repo fdroid/metadata site/fdroid/repo
-          python - "$work" "$GITHUB_WORKSPACE" <<'PY'
-          import shutil
+          jarsigner -verify "$work/repo/entry.jar"
+          fingerprint() {
+              keytool -J-Duser.language=en -printcert -jarfile "$1" \
+                | awk '/SHA256:/ && !seen++ {print $2}'
+          }
+          expected="$(fingerprint fdroid/repo/entry.jar)"
+          [[ -n "$expected" && "$(fingerprint "$work/repo/entry.jar")" == "$expected" ]]
+          python - "$work/repo" fdroid/repo/index-v2.json "$RELEASE_TAG" <<'PYVERIFY'
+          import hashlib
+          import json
           import sys
           from pathlib import Path
 
-          work = Path(sys.argv[1])
-          root = Path(sys.argv[2])
-          for source_name, target_name in (("repo", "repo"), ("metadata", "metadata")):
-              source = work / source_name
-              target = root / "fdroid" / target_name
-              for item in source.rglob("*"):
-                  if not item.is_file():
-                      continue
-                  relative = item.relative_to(source)
-                  if source_name == "repo" and item.suffix.lower() == ".apk":
-                      shutil.copy2(item, root / "site" / "fdroid" / "repo" / relative)
-                      continue
-                  destination = target / relative
-                  destination.parent.mkdir(parents=True, exist_ok=True)
-                  shutil.copy2(item, destination)
-                  if source_name == "repo":
-                      page_destination = root / "site" / "fdroid" / "repo" / relative
-                      page_destination.parent.mkdir(parents=True, exist_ok=True)
-                      shutil.copy2(item, page_destination)
-          PY
+          repo, old_index, tag = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+          app = "com.flslauncher.flslauncher"
+          apk = repo / "FLSLauncher-android-arm64.apk"
+          entries = json.loads((repo / "index-v2.json").read_text())["packages"][app]["versions"]
+          [current] = [entry for entry in entries.values() if entry["file"]["name"] == "/" + apk.name]
+          previous = max(
+              json.loads(old_index.read_text())["packages"][app]["versions"].values(),
+              key=lambda entry: entry["manifest"]["versionCode"],
+          )
+          new_manifest, old_manifest = current["manifest"], previous["manifest"]
+          if new_manifest["versionName"].lstrip("v") != tag.removeprefix("v"):
+              raise SystemExit("APK version does not match the requested release")
+          if new_manifest["versionCode"] <= old_manifest["versionCode"]:
+              raise SystemExit("APK version code does not advance the existing F-Droid baseline")
+          if sorted(new_manifest["signer"]["sha256"]) != sorted(old_manifest["signer"]["sha256"]):
+              raise SystemExit("APK signing identity differs from the existing F-Droid app")
+          if current["file"]["sha256"] != hashlib.sha256(apk.read_bytes()).hexdigest():
+              raise SystemExit("Generated index APK digest does not match")
+          PYVERIFY
 
+          # Keep the existing Pages site, replacing only its generated F-Droid feed.
+          test -s site/index.html
+          test -s site/games/super-smashnock/manifest.json
+          rm -rf site/fdroid/repo
+          mkdir -p site/fdroid/repo
+          cp -a "$work/repo/." site/fdroid/repo/
           touch site/.nojekyll
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add fdroid/repo fdroid/metadata
-          if ! git diff --cached --quiet; then
-              git commit -m "Update F-Droid repo for $RELEASE_TAG" \
-                  -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
-              git push origin HEAD:main
-          fi
-
-      - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+          retention-days: 1
 
       - name: Deploy F-Droid repository to GitHub Pages
         id: deployment
