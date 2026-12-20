@@ -34,7 +34,7 @@ jobs:
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./
-          destination: ./site
+          destination: ./site-jekyll
 
       - uses: actions/setup-java@v4
         with:
@@ -165,9 +165,11 @@ jobs:
           PYVERIFY
 
           # Keep the existing Pages site, replacing only its generated F-Droid feed.
+          # Jekyll runs in a container; copy its output into a runner-owned tree.
+          mkdir -p site
+          rsync -rlt --exclude='/fdroid/repo/' site-jekyll/ site/
           test -s site/index.html
           test -s site/games/super-smashnock/manifest.json
-          rm -rf site/fdroid/repo
           mkdir -p site/fdroid/repo
           cp -a "$work/repo/." site/fdroid/repo/
           touch site/.nojekyll
