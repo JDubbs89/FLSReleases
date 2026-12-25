@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "card-table",
+  "repository": "JDubbs89/FLSCardTable",
+  "engine": "godot",
+  "title": "Card Table",
+  "description": "Poker, Blackjack and Euchre for up to 8 friends around one table.",
+  "version": "v0.1.0",
+  "platforms": {
+    "linux": {
+      "asset": "card-table-linux.zip",
+      "executable": "card-table.x86_64",
+      "size": 28536800,
+      "sha256": "4801317efac2bc50765eb91bd58b3f4adc0bb04b79a5f25f10ff12d96777b037",
+      "server": {
+        "asset": "card-table-linux-server.zip",
+        "executable": "card-table-server.x86_64",
+        "size": 28536832,
+        "sha256": "bb95cc73246b670c3fb53b039dc7e3eda53be016ce41a9a055cf0ccea63d3ea0"
+      }
+    },
+    "windows": {
+      "asset": "card-table-windows.zip",
+      "executable": "card-table.exe",
+      "size": 38188830,
+      "sha256": "4730c6e761e04f6f14f69f918c3b8c8bd773079ae9b7a24bd508633b7ced557d"
+    }
+  },
+  "downloads": {
+    "android": {
+      "asset": "card-table-android.apk",
+      "size": 28381848,
+      "sha256": "4e433b0f236c026fe5b7c48b14c5c00809ba27e943c498309d210cfe5b1fa4d2",
+      "package": "com.fragnock.cardtable"
+    }
+  },
+  "release": "card-table-v0.1.0"
+}
