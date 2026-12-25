@@ -5,34 +5,34 @@
   "engine": "godot",
   "title": "Card Table",
   "description": "Poker, Blackjack and Euchre for up to 8 friends around one table.",
-  "version": "v0.1.0",
+  "version": "v0.2.0",
   "platforms": {
     "linux": {
       "asset": "card-table-linux.zip",
       "executable": "card-table.x86_64",
-      "size": 28536800,
-      "sha256": "4801317efac2bc50765eb91bd58b3f4adc0bb04b79a5f25f10ff12d96777b037",
+      "size": 28552766,
+      "sha256": "8982f4515f84e306ebb09712d54a0f86cdb52a4c59c944cbb79d6f94d014ae90",
       "server": {
         "asset": "card-table-linux-server.zip",
         "executable": "card-table-server.x86_64",
-        "size": 28536832,
-        "sha256": "bb95cc73246b670c3fb53b039dc7e3eda53be016ce41a9a055cf0ccea63d3ea0"
+        "size": 28552796,
+        "sha256": "771128c08c687f6b178868866452840c7824bf45c6e8bc357cc00f10cc86a226"
       }
     },
     "windows": {
       "asset": "card-table-windows.zip",
       "executable": "card-table.exe",
-      "size": 38188830,
-      "sha256": "4730c6e761e04f6f14f69f918c3b8c8bd773079ae9b7a24bd508633b7ced557d"
+      "size": 38204817,
+      "sha256": "0422bd436deb5b7f9498137360310cbef4c8ee872820900d18497ccb68556d3c"
     }
   },
   "downloads": {
     "android": {
       "asset": "card-table-android.apk",
-      "size": 28381848,
-      "sha256": "4e433b0f236c026fe5b7c48b14c5c00809ba27e943c498309d210cfe5b1fa4d2",
+      "size": 28399162,
+      "sha256": "aec3edd24f690d01793d86eaac343db0f17fd03d123d9fb6704e885f28001fc7",
       "package": "com.fragnock.cardtable"
     }
   },
-  "release": "card-table-v0.1.0"
+  "release": "card-table-v0.2.0"
 }
