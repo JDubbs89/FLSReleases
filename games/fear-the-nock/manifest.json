@@ -5,7 +5,7 @@
   "engine": "godot",
   "title": "Fear the Nock",
   "description": "Co-op VHS horror for 1-4 friends. Solve your way out of Nockwood Hospital before Freaknock knocks you out. He can hear your microphone.",
-  "version": "v0.1.0",
+  "version": "v0.1.1",
   "platforms": {
     "linux": {
       "asset": "fear-the-nock-linux.zip",
@@ -13,19 +13,19 @@
       "server": {
         "asset": "fear-the-nock-linux-server.zip",
         "executable": "fear-the-nock-server.x86_64",
-        "size": 29215179,
-        "sha256": "1a310ecd6ee4b12708cf6502d02f817e030edfa53710d5ba05294660119425ea"
+        "size": 29215406,
+        "sha256": "13bff0d63f7e1829063ac4da49949b5bec0858b4d87cb884e1c00761c842dd4b"
       },
-      "size": 31358943,
-      "sha256": "29d139ce298653c14a3b27f6fe0f9ce791b184e32a512c2d098f454e784c69e9"
+      "size": 31359145,
+      "sha256": "dcad414827fd3a1359412a393d13d741ddf2212a8e1b59c7d6389ffb278eb595"
     },
     "windows": {
       "asset": "fear-the-nock-windows.zip",
       "executable": "fear-the-nock.exe",
-      "size": 40860255,
-      "sha256": "b0ed0c31002f655db161ff95351034753c5e45bad0a4f5680e9a12b63e76e190"
+      "size": 40860468,
+      "sha256": "6a120bfe93f38fb8dbb9cca42eacf5ec258e8195e2064f64b94778d7d25eaa8a"
     }
   },
   "cover_url": "https://raw.githubusercontent.com/JDubbs89/FLSReleases/main/games/fear-the-nock/cover.png",
-  "release": "fear-the-nock-v0.1.0"
+  "release": "fear-the-nock-v0.1.1"
 }
