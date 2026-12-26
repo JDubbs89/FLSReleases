@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "nockards",
+  "repository": "Ice-Burger/nockards",
+  "engine": "godot",
+  "title": "Nockards",
+  "description": "A silly party card game for 3 to 6 friends. Every monster is a Nock, and the first to 114 mph wins.",
+  "version": "v1.2.0",
+  "platforms": {
+    "linux": {
+      "asset": "nockards-linux.zip",
+      "executable": "nockards.x86_64",
+      "size": 44273838,
+      "sha256": "bd1b5d8f5ba09c933434ce9fa310a2a936a95af610daca531e208ceff709e248",
+      "server": {
+        "asset": "nockards-linux-server.zip",
+        "executable": "nockards-server.x86_64",
+        "size": 45843185,
+        "sha256": "58ebf1471d046395dd28ce66f5626d12e700462580cfad52cf5d004c5bbbb959"
+      }
+    },
+    "windows": {
+      "asset": "nockards-windows.zip",
+      "executable": "nockards.exe",
+      "size": 53925770,
+      "sha256": "3278b7feb58627af6383c6d08c520ba63dc6fe86e15504bccf10f2a68e65b5c7"
+    }
+  },
+  "cover_url": "https://raw.githubusercontent.com/JDubbs89/FLSReleases/main/games/nockards/cover.png",
+  "downloads": {
+    "android": {
+      "asset": "nockards-android.apk",
+      "size": 44513832,
+      "sha256": "77bf1c15099826e4658fab7619e4f4d12dd487123a5fc412dae092ddb17c62cf",
+      "package": "com.nockards.game"
+    }
+  },
+  "release": "nockards-v1.2.0"
+}
