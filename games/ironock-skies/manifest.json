@@ -5,35 +5,35 @@
   "engine": "godot",
   "title": "Ironock Skies",
   "description": "Build an airship, crew it with friends and shoot the others out of the desert sky.",
-  "version": "v1.5.0",
+  "version": "v1.6.0",
   "platforms": {
     "linux": {
       "asset": "ironock-skies-linux.zip",
       "executable": "ironock-skies.x86_64",
-      "size": 43216692,
-      "sha256": "2976383ff0d92f3b46a96497ed8e7fbbd9d63c0667b0c2fdac194850b43d6554",
+      "size": 45311654,
+      "sha256": "3b66dff580f9f37e2349459a58f91d0bba87b51402c0a0cb9829f1fb25b22407",
       "server": {
         "asset": "ironock-skies-linux-server.zip",
         "executable": "ironock-skies-server.x86_64",
-        "size": 43216732,
-        "sha256": "c5e22d1b0afc169cb4b7bfbebebd9952b1bcefaee98179cdade4b141d8e1826e"
+        "size": 45311710,
+        "sha256": "d69824e1315f93209386f410af279802a9ab2ec536d34da640235c24450e484c"
       }
     },
     "windows": {
       "asset": "ironock-skies-windows.zip",
       "executable": "ironock-skies.exe",
-      "size": 52855400,
-      "sha256": "98476e6e8ef89c44ae040d3ff842ccea2ccdca5ba30df3876fffc9c74de74355"
+      "size": 54952415,
+      "sha256": "72a1d0373a02818ee6128bcb84d35ba0717f4e98a0e7fb93b7c05d5c6f9ab9a7"
     }
   },
   "cover_url": "https://raw.githubusercontent.com/JDubbs89/FLSReleases/main/games/ironock-skies/cover.png",
   "downloads": {
     "android": {
       "asset": "ironock-skies-android.apk",
-      "size": 43228043,
-      "sha256": "247b97bbe7ac88bc8461ba1cca4e16810a4f3eab7b61ea3f9a74f636f14e7a07",
+      "size": 45392496,
+      "sha256": "32a20d5610fab70eef961924cefacfb730e44802e88d9097d6ad972b97769431",
       "package": "com.fragnock.ironockskies"
     }
   },
-  "release": "ironock-skies-v1.5.0"
+  "release": "ironock-skies-v1.6.0"
 }
