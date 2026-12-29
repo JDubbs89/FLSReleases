@@ -5,7 +5,7 @@
   "engine": "godot",
   "title": "Fear the Nock",
   "description": "Co-op VHS horror for 1-8 friends. Solve your way out of Nockwood Hospital before Freaknock knocks you out. He can hear your microphone.",
-  "version": "v0.3.0",
+  "version": "v0.3.1",
   "platforms": {
     "linux": {
       "asset": "fear-the-nock-linux.zip",
@@ -13,17 +13,17 @@
       "server": {
         "asset": "fear-the-nock-linux-server.zip",
         "executable": "fear-the-nock-server.x86_64",
-        "size": 29227566,
-        "sha256": "f6779787e6d3b858dfbb72914a01337240ac4802b4d47ef83f1ead58b69a968e"
+        "size": 29230139,
+        "sha256": "7adda8ff1bb90ea9418d6a1ef4db61335d8d81bd625f009f8d9baec6c6775666"
       },
-      "size": 31412777,
-      "sha256": "7aee7ddd3d1302c56d40678137dcb434d1dc99f7a8715f7df67fb5255c866fc1"
+      "size": 31415071,
+      "sha256": "1192055d68651587259b82309849f58ba856b11229af0585f925ee5a2181c80c"
     },
     "windows": {
       "asset": "fear-the-nock-windows.zip",
       "executable": "fear-the-nock.exe",
-      "size": 40910855,
-      "sha256": "d745fad528dc922a541bc3e9220735f68257be7fbf675a3cf4a6ea3b1eea5912"
+      "size": 40913451,
+      "sha256": "9ec9dd745560e417aa309624fb4b5f27c7f05cdd0da71563d12f45788c24eec4"
     }
   },
   "downloads": {
@@ -31,9 +31,9 @@
       "asset": "fear-the-nock-android.apk",
       "package": "com.fragnock.fearthenock",
       "size": 28060423,
-      "sha256": "05d927d5ba287c2c9c4516164e1e87c69d27def8db36c13d652f9423f9838565"
+      "sha256": "1d783ae28d5c00ba87358e22208e8c5d4526797378205d56134efe1d99cadd33"
     }
   },
   "cover_url": "https://raw.githubusercontent.com/JDubbs89/FLSReleases/main/games/fear-the-nock/cover.png",
-  "release": "fear-the-nock-v0.3.0"
+  "release": "fear-the-nock-v0.3.1"
 }
