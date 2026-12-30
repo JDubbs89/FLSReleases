@@ -5,35 +5,35 @@
   "engine": "godot",
   "title": "Fragnock's Cozy Game Night",
   "description": "Board games with friends around the fire, online or against bots.",
-  "version": "v2.7.0",
+  "version": "v2.8.0",
   "platforms": {
     "linux": {
       "asset": "cozy-game-night-linux.zip",
       "executable": "cozy-game-night.x86_64",
-      "size": 66037685,
-      "sha256": "6a09d4838eecc3cda101739d6099bc5990cf9759f11d5a88061f76e28ba3bf22",
+      "size": 66074071,
+      "sha256": "cf0ec7faf52875d3b45ed4f20f1dbcfc71ef055c7e62ec8c2d88ab53af3f22b5",
       "server": {
         "asset": "cozy-game-night-linux-server.zip",
         "executable": "cozy-game-night-server.x86_64",
-        "size": 89498606,
-        "sha256": "57c800d3e53ec936d616b416eb25ccffd13bd199d38a17b7067da70689f157a5"
+        "size": 89537805,
+        "sha256": "e9a871e6d29dfc9649842e66b83dfade26823fd6b2e4a29e7ed54d3c019bb547"
       }
     },
     "windows": {
       "asset": "cozy-game-night-windows.zip",
       "executable": "cozy-game-night.exe",
-      "size": 72526371,
-      "sha256": "49f2a6c7ffd4d0f414113138090a84071bc615930aa11a80ed61de66eed10287"
+      "size": 72563095,
+      "sha256": "e8c550c749f92678da513415e178af658665cc6868598f8da6151789df51bbf0"
     }
   },
   "cover_url": "https://raw.githubusercontent.com/JDubbs89/FLSReleases/main/games/cozy-game-night/cover.png",
   "downloads": {
     "android": {
       "asset": "cozy-game-night-android.apk",
-      "size": 69546829,
-      "sha256": "0267057f60a12ebe5fee0adefa67e9a26c17617258d525ee6d65181b731152f7",
+      "size": 69585314,
+      "sha256": "44eae4f5409eb5bc730d9fabe90da8d4c82ed69f4595a6c93f77eceac99078c2",
       "package": "com.fragnock.cozygamenight"
     }
   },
-  "release": "cozy-game-night-v2.7.0"
+  "release": "cozy-game-night-v2.8.0"
 }
